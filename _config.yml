@@ -23,7 +23,7 @@ description: Notes on Oracle VCP/ASCP, supply chain planning, and building AI ag
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
-url: "https://github.com/amsakrishnan/amsakrishnan.github.io"
+url: "https://amsakrishnan.github.io"
 
 github:
   username: amsakrishnan # change to your GitHub username
@@ -31,12 +31,13 @@ github:
 twitter:
   #username: twitter_username # change to your Twitter username
 
-social: Amsakrishnan Dhanapal
+social:
   # Change to your full name.
-  # It will be displayed as the default author of the posts and the copyright owner in the Footer
   name: Amsakrishnan Dhanapal
-  email: amsakrishnan@gmail.com # change to your email address
-  #fediverse_handle: # fill in your fediverse handle. E.g. "@username@domain.com"
+  email: amsakrishnan@gmail.com
+  links:
+    - https://github.com/amsakrishnan
+    - https://www.linkedin.com/in/amsakrishnan/
   links:
     # The first element serves as the copyright owner's link
    # - https://twitter.com/username # change to your Twitter homepage
