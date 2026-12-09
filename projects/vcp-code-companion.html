@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCP Code Companion</title>
+<meta name="description" content="VCP Code Companion — an AI coding agent for Oracle R12 VCP/ASCP development, built iteratively from the highest-value planning tasks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f5f2; --ink:#182a3e; --ink-soft:#44566b; --line:#d4dad2;
+    --accent:#2f7d5b; --amber:#b97a14; --card:#fbfcfa; --max:860px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#141c26; --ink:#e8edf2; --ink-soft:#9fb0c2; --line:#2a3645;
+      --accent:#5cc396; --amber:#e0a63f; --card:#1b2531;
+    }
+  }
+  *{box-sizing:border-box; margin:0}
+  @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important; transition:none!important} }
+  body{background:var(--bg); color:var(--ink); font-family:"Archivo",system-ui,sans-serif; font-size:17px; line-height:1.65}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+
+  header{position:sticky; top:0; z-index:10; background:color-mix(in srgb,var(--bg) 88%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  nav{display:flex; align-items:center; gap:22px; padding:14px 0}
+  .brand{font-weight:800; font-stretch:112%; color:var(--ink); font-size:18px}
+  nav .back{margin-left:auto; font-size:15px; color:var(--ink-soft)}
+
+  .head{padding:66px 0 40px; border-bottom:1px solid var(--line)}
+  .crumb{font-size:14px; color:var(--ink-soft); margin-bottom:16px}
+  h1{font-weight:850; font-stretch:118%; letter-spacing:-.02em; font-size:clamp(2rem,5vw,3.1rem); line-height:1.07}
+  .head p.sub{margin-top:16px; font-size:18px; color:var(--ink-soft); max-width:58ch}
+  .meta{display:flex; gap:10px; flex-wrap:wrap; margin-top:22px}
+  .meta span{font-size:13px; border:1px solid var(--line); border-radius:99px; padding:4px 12px; color:var(--ink-soft)}
+  .meta span.status{border-color:var(--amber); color:var(--amber); font-weight:600}
+  .actions{display:flex; gap:14px; margin-top:26px; flex-wrap:wrap}
+  .btn{display:inline-block; padding:11px 20px; border-radius:6px; font-weight:600; font-size:15px}
+  .btn.primary{background:var(--accent); color:#fff}
+  .btn.primary:hover{text-decoration:none; filter:brightness(1.07)}
+  .btn.ghost{border:1px solid var(--line); color:var(--ink)}
+  .btn.ghost:hover{text-decoration:none; border-color:var(--ink-soft)}
+
+  main section{padding:46px 0; border-bottom:1px solid var(--line)}
+  h2{font-weight:800; font-stretch:112%; font-size:1.45rem; margin-bottom:16px}
+  p + p{margin-top:14px}
+  .prose{max-width:66ch}
+  .prose ul{padding-left:20px; display:grid; gap:8px; margin-top:12px}
+
+  /* before / after strip */
+  .shift{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px}
+  .shift .cell{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:20px}
+  .shift h3{font-size:14px; font-weight:700; margin-bottom:10px}
+  .shift .before h3{color:var(--amber)}
+  .shift .after h3{color:var(--accent)}
+  .shift p{font-size:15.5px; color:var(--ink-soft)}
+
+  /* loop diagram as a simple ordered flow */
+  ol.loop{counter-reset:step; list-style:none; display:grid; gap:0; margin-top:8px; max-width:560px}
+  ol.loop li{position:relative; padding:16px 0 16px 58px; border-left:2px solid var(--line); margin-left:19px}
+  ol.loop li::before{
+    counter-increment:step; content:counter(step);
+    position:absolute; left:-21px; top:14px; width:40px; height:40px; border-radius:50%;
+    background:var(--card); border:2px solid var(--accent); color:var(--accent);
+    display:grid; place-items:center; font-weight:800; font-size:15px;
+  }
+  ol.loop li:last-child{border-left-color:transparent}
+  ol.loop b{display:block; font-size:16px}
+  ol.loop span{font-size:15px; color:var(--ink-soft)}
+
+  /* sample exchange */
+  .demo{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:22px; margin-top:8px; display:grid; gap:14px}
+  .demo .turn{font-size:15px}
+  .demo .who{font-weight:700; font-size:13px; color:var(--ink-soft); display:block; margin-bottom:4px}
+  .demo .agent .who{color:var(--accent)}
+  .demo pre{background:color-mix(in srgb, var(--ink) 6%, var(--card)); border-radius:6px; padding:14px; overflow-x:auto; font-size:13.5px; line-height:1.5}
+
+  .posts li{list-style:none; padding:12px 0; border-bottom:1px dashed var(--line); font-size:16px}
+
+  footer{padding:30px 0 50px; color:var(--ink-soft); font-size:14px}
+  @media (max-width:640px){ .shift{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="/">Amsa</a>
+      <a class="back" href="/#projects">All agents</a>
+    </nav>
+  </div>
+</header>
+
+<div class="head">
+  <div class="wrap">
+    <p class="crumb"><a href="/">Home</a> / <a href="/#projects">Agents</a> / VCP Code Companion</p>
+    <h1>VCP Code Companion</h1>
+    <p class="sub">
+      An AI coding agent for Oracle R12 VCP/ASCP development — so planning changes that used to wait
+      on scarce specialist developer time ship in days instead of weeks.
+    </p>
+    <div class="meta">
+      <span class="status">Active — iterating</span>
+      <span>Claude</span><span>PL/SQL</span><span>Oracle VCP / ASCP</span><span>eBiz Suite</span>
+    </div>
+    <div class="actions">
+      <!-- EDIT: point these at real links when you have them, or delete -->
+      <a class="btn primary" href="https://github.com/amsakrishnan">View repo</a>
+      <a class="btn ghost" href="/#contact">Ask me about it</a>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <section>
+    <div class="wrap prose">
+      <h2>The problem</h2>
+      <p>
+        Oracle VCP/ASCP is a niche inside a niche. The people who understand the planning data model —
+        supplies, demands, plan options, collections — are rarely the people with time to write PL/SQL.
+        Every report, data fix, or extract goes into a queue, and planners wait.
+      </p>
+      <p>
+        General-purpose AI coding tools don't close the gap on their own: they know SQL, but not the
+        MSC schema, the planning semantics, or the guardrails of a live ERP environment.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>The shift</h2>
+      <div class="shift">
+        <div class="cell before">
+          <h3>Before</h3>
+          <p>Planner describes a need → ticket → waits in a development queue behind bigger projects → days-to-weeks of back-and-forth → code arrives, often slightly wrong on planning semantics.</p>
+        </div>
+        <div class="cell after">
+          <h3>With the companion</h3>
+          <p>Planner-analyst describes the need in plain language → the agent drafts VCP-aware code against the known schema → human reviews, tests, and ships. The specialist becomes a reviewer, not a bottleneck.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="loop">
+        <li><b>Grounding</b><span>The agent carries curated knowledge of the VCP/ASCP data model and our coding conventions, so it reasons in planning terms — not generic SQL.</span></li>
+        <li><b>Draft</b><span>Given a task in plain language, it produces the query or PL/SQL, explains its logic, and states its assumptions.</span></li>
+        <li><b>Review</b><span>A human checks planning semantics and performance before anything touches a real environment. Nothing runs unreviewed.</span></li>
+        <li><b>Learn</b><span>Corrections feed back into the agent's instructions — built iteratively, highest-value task types first.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What a session looks like</h2>
+      <!-- EDIT: replace with a real (sanitized) exchange from your agent -->
+      <div class="demo">
+        <div class="turn"><span class="who">Analyst</span>Show me items in the current plan where suggested due date slipped past demand date, grouped by org.</div>
+        <div class="turn agent"><span class="who">Companion</span>Here's a draft against the supplies/demands tables, with the plan pinned by a bind variable and late supplies defined as suggested due date &gt; demand date:
+<pre>SELECT org, item, COUNT(*) AS late_supplies
+FROM   &lt;planning supply/demand view&gt;
+WHERE  plan_id = :plan_id
+AND    suggested_due_date &gt; demand_date
+GROUP  BY org, item
+ORDER  BY late_supplies DESC;</pre>
+Assumptions: one active plan, demand-pegged supplies only. Want me to split by demand class?</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose">
+      <h2>What I learned</h2>
+      <ul>
+        <li>Domain grounding beats model size — a mid-size model with the right schema context outperforms a frontier model guessing at table names.</li>
+        <li>Start with the highest-value, lowest-risk task type (read-only queries) and earn trust before anything that writes.</li>
+        <li>"Human reviews everything" isn't a limitation to apologize for — it's the design that makes adoption possible in an ERP shop.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Related writing</h2>
+      <ul class="posts">
+        <li><a href="/archives/">Why supply chain planning needs agentic AI</a></li>
+        <!-- EDIT: link real posts as you publish them -->
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Amsakrishnan Dhanapal · <a href="/">amsakrishnan.github.io</a></div>
+</footer>
+
+</body>
+</html>
